@@ -1,0 +1,52 @@
+; LJ 12-6, Lorentz-Berthelot, explicit neutralization by 8 Ca2+.
+[ defaults ]
+1 2 no 1.0 1.0
+
+[ atomtypes ]
+; name Z mass charge ptype sigma_nm epsilon_kJ/mol
+SIb 14 28.086  0 A 0.415000 0.389112
+SId 14 28.086  0 A 0.415000 0.389112
+OB   8 15.9994 0 A 0.347000 0.225936
+OH   8 15.9994 0 A 0.347000 0.510448
+OD   8 15.9994 0 A 0.347000 0.510448
+HS   1  1.008  0 A 0.108500 0.062760
+OW   8 16.000  0 A 0.315061 0.636386
+HW   1  1.008  0 A 0        0
+Ca2 20 40.078  0 A 0.226453 2.338830
+
+[ nonbond_params ]
+; Explicit baseline cross terms equal to Lorentz-Berthelot mixing.
+; i   j  funct  sigma_nm   epsilon_kJ/mol
+Ca2   OB 1      0.2867265  0.726929085
+Ca2   OH 1      0.2867265  1.092634933
+Ca2   OD 1      0.2867265  1.092634933
+
+#include "silica.itp"
+
+[ moleculetype ]
+SOL 2
+
+[ atoms ]
+1 OW 1 SOL OW  1 -0.834 16.000
+2 HW 1 SOL HW1 1  0.417  1.008
+3 HW 1 SOL HW2 1  0.417  1.008
+
+[ settles ]
+1 1 0.09572 0.15139
+
+[ exclusions ]
+1 2 3
+2 1 3
+3 1 2
+
+[ moleculetype ]
+CA 1
+
+[ atoms ]
+1 Ca2 1 CA CA 1 2.0 40.078
+
+[ system ]
+Eight-calcium hydrated amorphous silica benchmark
+
+[ molecules ]
+SILICA 1
